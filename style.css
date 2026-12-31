@@ -66,9 +66,12 @@ h1 em {
 }
 .message {
   max-width: 570px; margin: clamp(18px, 2.6vh, 30px) auto 0;
-  font-size: clamp(16px, 1.55vw, 22px); line-height: 1.5; font-weight: 500; color: #e8dfd1;
-  text-shadow: 0 2px 10px #000;
+  font-size: clamp(16px, 1.55vw, 22px); line-height: 1.5; font-weight: 600; color: #ffffff;
+  text-shadow: 0 1px 3px #000, 0 2px 12px #000, 0 0 20px #000;
 }
+.eyebrow b { font-weight: inherit; }
+.celebration.is-celebrating .eyebrow { color: #ffe19a; }
+.celebration.is-celebrating .sound-toggle[aria-pressed="false"] { border-color: #ffdc83; }
 .countdown {
   display: flex; justify-content: center; align-items: flex-start; gap: clamp(7px, 1.6vw, 23px);
   margin-top: clamp(19px, 3.2vh, 36px);

@@ -4,11 +4,17 @@
   const ctx=canvas.getContext('2d'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
   if(!ctx) return;
   let width=1,height=1,dpr=1,sky,bursts=[],rockets=[],last=0,elapsed=0,spawnIn=.7,sequence=0;
+  let celebrationAge=0;
   const colors=[
     {rgb:'255,181,62',core:'255,231,159'},
     {rgb:'255,139,41',core:'255,218,145'},
     {rgb:'244,91,43',core:'255,197,107'},
-    {rgb:'255,210,110',core:'255,244,197'}
+    {rgb:'255,210,110',core:'255,244,197'},
+    {rgb:'255,57,135',core:'255,186,216'},
+    {rgb:'56,215,255',core:'186,250,255'},
+    {rgb:'81,246,151',core:'203,255,219'},
+    {rgb:'171,97,255',core:'228,203,255'},
+    {rgb:'255,64,69',core:'255,188,151'}
   ];
   let seed=2027;
   function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
@@ -51,7 +57,9 @@
         life:2.25+rand()*1.05,delay:rand()*.055,phase:rand()*6.28,weight:.55+rand()*.65});
     }
     bursts.push({x,y,radius,color,age,particles});
-    if(!quiet&&window.fireworkSound) window.fireworkSound();
+    if(!quiet&&window.fireworkSound) {
+      window.fireworkSound(window.newYearCelebration ? .9 : .25,(x/width-.5)*1.7);
+    }
   }
   function point(b,p,t) {
     const travel=1-Math.exp(-2.25*Math.max(0,t));
@@ -112,17 +120,20 @@
     for(const b of bursts) drawBurst(b);
     ctx.globalCompositeOperation='source-over';
   }
-  function autoLaunch() {
+  function autoLaunch(spot) {
     const spots=[[.20,.25],[.81,.55],[.73,.18],[.27,.70],[.87,.37],[.12,.48]];
-    const s=spots[sequence++%spots.length];
+    const s=spot||spots[sequence++%spots.length];
     const x=width*(s[0]+(rand()-.5)*.08),y=height*(s[1]+(rand()-.5)*.07);
+    const festive=window.newYearCelebration;
     rockets.push({x,y,fromX:x+(rand()-.5)*width*.15,age:0,duration:.52+rand()*.18,
-      radius:Math.min(width*.46,height*.29)*( .80+rand()*.35),color:rand()<.65?0:Math.floor(rand()*4)});
+      radius:Math.min(width*.46,height*.29)*( .80+rand()*.35)*(festive?1.22:1),
+      color:festive?Math.floor(rand()*colors.length):(rand()<.65?0:Math.floor(rand()*4))});
   }
   function frame(ms) {
     const dt=last?Math.min(.05,(ms-last)/1000):0;last=ms;
     if(!document.hidden) {
       elapsed+=dt;spawnIn-=dt;
+      if(window.newYearCelebration) celebrationAge+=dt;
       for(const b of bursts) b.age+=dt;
       bursts=bursts.filter(b=>b.age<3.35);
       for(const r of rockets) {
@@ -130,7 +141,12 @@
         if(r.age>=r.duration) burst(r.x,r.y,r.radius,r.color);
       }
       rockets=rockets.filter(r=>r.age<r.duration);
-      if(spawnIn<=0) {autoLaunch();spawnIn=.85+rand()*.65;}
+      if(spawnIn<=0) {
+        const finale=window.newYearCelebration && (celebrationAge<25 || celebrationAge%40<8);
+        autoLaunch();
+        if(finale && rand()>.42) autoLaunch([.12+rand()*.76,.15+rand()*.52]);
+        spawnIn=finale ? .20+rand()*.25 : .85+rand()*.65;
+      }
       draw();
     }
     if(!reduced.matches) requestAnimationFrame(frame);
@@ -138,15 +154,26 @@
   window.launchFirework=(clientX,clientY)=>{
     const box=host.getBoundingClientRect();
     const x=Math.max(0,Math.min(width,clientX-box.left)),y=Math.max(0,Math.min(height,clientY-box.top));
-    burst(x,y,Math.min(width*.44,height*.30),Math.floor(rand()*4));
+    burst(x,y,Math.min(width*.44,height*.30),Math.floor(rand()*(window.newYearCelebration?colors.length:4)));
     if(reduced.matches) draw();
   };
   host.addEventListener('click',e=>{
     if(e.target.closest('button, a, dialog')) return;
     window.launchFirework(e.clientX,e.clientY);
   });
+  window.addEventListener('newyear:celebrate',()=>{
+    celebrationAge=0;spawnIn=.02;
+    if(reduced.matches) {
+      for(const [x,y,c] of [[.18,.25,4],[.82,.27,5],[.75,.65,6]])
+        burst(width*x,height*y,Math.min(width*.42,height*.28),c,.8,true);
+      draw();
+    }
+  });
   resize();
-  for(const [x,y,age,c] of [[.22,.25,.65,0],[.80,.52,1.10,1],[.76,.18,1.7,0],[.22,.69,1.9,3]]) {
+  const initial=window.newYearCelebration
+    ? [[.22,.25,.65,4],[.80,.52,1.10,5],[.76,.18,1.7,7],[.22,.69,1.9,6]]
+    : [[.22,.25,.65,0],[.80,.52,1.10,1],[.76,.18,1.7,0],[.22,.69,1.9,3]];
+  for(const [x,y,age,c] of initial) {
     burst(width*x,height*y,Math.min(width*.47,height*.30),c,age,true);
   }
   draw();
