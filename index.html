@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060505">
+  <title>Yangi yil muborak · 2027</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="celebration" id="celebration">
+    <canvas id="fireworks" aria-hidden="true"></canvas>
+    <div class="shade" aria-hidden="true"></div>
+    <header class="topbar">
+      <div class="signature"><span aria-hidden="true">✦</span> BAYRAM KECHASI</div>
+      <button id="soundToggle" class="sound-toggle" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9v6h4l5 4V5L7 9H3Z"/><path id="soundWaves" d="m16 9 5 6m0-6-5 6"/>
+        </svg>
+        <span id="soundLabel">Ovoz o‘chiq</span>
+      </button>
+    </header>
+    <main class="stage">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> SALOM, 2027! <span></span></div>
+        <h1>YANGI YIL <em>MUBORAK!</em></h1>
+        <p class="message">Yangi yil quvonch, omad va unutilmas lahzalar olib kelsin. Eng go‘zal tilaklar siz uchun!</p>
+      </div>
+      <section class="countdown" aria-label="Yangi yilgacha qolgan vaqt">
+        <div class="time-unit"><strong id="days">00</strong><span>KUN</span></div>
+        <b aria-hidden="true">:</b>
+        <div class="time-unit"><strong id="hours">00</strong><span>SOAT</span></div>
+        <b aria-hidden="true">:</b>
+        <div class="time-unit"><strong id="minutes">00</strong><span>DAQIQA</span></div>
+        <b aria-hidden="true">:</b>
+        <div class="time-unit"><strong id="seconds">00</strong><span>SONIYA</span></div>
+      </section>
+      <button class="greeting-button" id="openGreeting" type="button">
+        Tabrikni ochish
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+      </button>
+      <div class="year-art" aria-label="2027">
+        <img src="gold-year.png" alt="Oltin rangli 2027 yozuvi" width="1200" height="400">
+        <i class="year-glint glint-one" aria-hidden="true">✦</i>
+        <i class="year-glint glint-two" aria-hidden="true">✦</i>
+        <i class="year-glint glint-three" aria-hidden="true">✧</i>
+      </div>
+    </main>
+    <div class="bottom-hint" aria-hidden="true">✦ &nbsp; BAYRAM MUBORAK</div>
+  </div>
+  <dialog id="greeting" aria-labelledby="greetingTitle">
+    <div class="letter">
+      <button class="close" id="closeGreeting" type="button" aria-label="Tabrikni yopish">×</button>
+      <div class="letter-star" aria-hidden="true">✦</div>
+      <div class="letter-kicker">2027 · EZGU TILAK</div>
+      <h2 id="greetingTitle">Yangi yil muborak!</h2>
+      <p>Yangi yil xonadoningizga fayz, qalbingizga quvonch va hayotingizga tinchlik olib kelsin. Barcha ezgu niyatlaringiz amalga oshsin!</p>
+      <button class="greeting-button" id="doneGreeting" type="button">Rahmat ✦</button>
+    </div>
+  </dialog>
+  <script src="app.js"></script>
+  <script src="fireworks.js"></script>
+</body>
+</html>
